@@ -380,6 +380,121 @@
       background: transparent;
     }
 
+    .pub-video-panel {
+      min-width: 0;
+    }
+
+    .pub-video-cover {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 200px;
+      border-radius: 12px;
+    }
+
+    .pub-video-cover img {
+      width: 100%;
+      border-radius: inherit;
+    }
+
+    .pub-video-cover[hidden],
+    .pub-video[hidden] {
+      display: none;
+    }
+
+    .pub-video-play {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 36px;
+      border-radius: 10px;
+      background: #17233b;
+      color: #fff;
+    }
+
+    .pub-video-play::before {
+      content: "";
+      margin-left: 3px;
+      border-block: 7px solid transparent;
+      border-left: 11px solid currentColor;
+    }
+
+    .pub-video-cover:hover .pub-video-play,
+    .pub-video-cover:focus-visible .pub-video-play {
+      background: var(--primary);
+    }
+
+    .pub-video-cover .pub-video-expand-icon,
+    .pub-video-cover:hover .pub-video-play::before,
+    .pub-video-cover:focus-visible .pub-video-play::before {
+      display: none;
+    }
+
+    .pub-video-cover:hover .pub-video-expand-icon,
+    .pub-video-cover:focus-visible .pub-video-expand-icon {
+      display: block;
+    }
+
+    .pub-video-expand {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 36px;
+      margin: 6px 0 0 auto;
+      padding: 0;
+      border: 0;
+      border-radius: 10px;
+      background: var(--text);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .pub-video-expand[hidden] {
+      display: none;
+    }
+
+    .pub-video-expand:hover,
+    .pub-video-expand:focus-visible {
+      background: var(--primary);
+    }
+
+    .pub-video-dialog {
+      width: min(900px, calc(100% - 24px));
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .pub-video-dialog::backdrop {
+      background: rgba(17, 24, 39, 0.7);
+    }
+
+    .pub-video-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pub-video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      min-height: 200px;
+      border: 0;
+      border-radius: 12px;
+      background: #111827;
+    }
+
     .project-thumb {
       aspect-ratio: 16 / 9;
       min-height: 150px;
@@ -618,7 +733,7 @@
           I have extensive hands-on experience training and fine-tuning large vision models and vision-language-action (VLA) models using parameter-efficient methods such as LoRA and prompt tuning.
           My robot perception research spans open-world instance detection, segmentation, and hand-object understanding.
           <br><br>
-          Currently, I study how VLA policies learn new manipulation tasks while retaining previously learned skills. I also work on multimodal LLM agents for closed-loop manipulation and explore reinforcement learning to fine-tune locally deployable LLMs for new manipulation tasks.
+          Currently, I am working on continual learning for robotic manipulation through two directions: memory-augmented multimodal LLM agents that progressively improve task performance by learning from successful demonstrations and past failures, and reinforcement learning (RL) post-training of vision-language-action (VLA) models for better skill transfer across tasks.
           <strong>I am currently seeking internship and full-time opportunities. Please feel free to reach out if you would like to connect.</strong>
         </p>
 
@@ -744,11 +859,26 @@
 
       <div class="pub-list">
         <article class="pub-item">
-          <div class="pub-thumb">
-            <!-- <div class="thumb-label"> -->
-            <img src="L2G.png" alt="L2G-Det instance detection and segmentation overview">
-
-            <!-- </div> -->
+          <div class="pub-video-panel">
+            <div id="l2g-demo-preview">
+              <a id="l2g-demo-cover" class="pub-video-cover" href="https://www.youtube.com/watch?v=b9lV50FqkfA"
+                target="_blank" rel="noopener noreferrer" aria-label="Open the L2G-Det robot demo in a larger player">
+                <img src="L2G.png" alt="L2G-Det instance detection and segmentation overview">
+                <span class="pub-video-play" aria-hidden="true">
+                  <svg class="pub-video-expand-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/>
+                  </svg>
+                </span>
+              </a>
+              <iframe id="l2g-demo-inline-player" class="pub-video" title="L2G-Det real-world robot demonstration preview"
+                allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen hidden></iframe>
+            </div>
+            <button id="l2g-demo-expand" class="pub-video-expand" type="button" aria-label="Enlarge the L2G-Det video" title="Enlarge video" hidden>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/>
+              </svg>
+            </button>
           </div>
           <div>
             <h3 class="pub-title">From Local Matches to Global Masks: Template-Guided Instance Detection and Segmentation in Open-World Scenes</h3>
@@ -758,6 +888,7 @@
               <a class="action-btn" href="https://arxiv.org/abs/2603.03577" target="_blank" rel="noopener noreferrer">arXiv</a>
               <a class="action-btn" href="https://github.com/IRVLUTD/L2G" target="_blank" rel="noopener noreferrer">Code</a>
               <a class="action-btn" href="https://irvlutd.github.io/L2G/" target="_blank" rel="noopener noreferrer">Website</a>
+              <a class="action-btn" href="https://www.youtube.com/watch?v=b9lV50FqkfA" target="_blank" rel="noopener noreferrer">YouTube</a>
             </div>
           </div>
         </article>
@@ -881,9 +1012,9 @@
             <img src="Continual_Robot_Learning.png" alt="Continual robot learning for retaining, transferring, and accumulating skills over time">
           </div>
           <div class="project-content">
-            <h3 class="project-title">Continual and Adaptive Learning for Robotic Manipulation</h3>
+            <h3 class="project-title">Continual Learning and RL Post-training for Robotic Manipulation</h3>
             <p class="project-subtitle">Ongoing research</p>
-            <p class="project-description">Developing continual learning methods that help vision-language-action (VLA) policies learn new manipulation tasks while retaining previously learned skills. Built a framework for sequential policy fine-tuning and evaluation.</p>
+            <p class="project-description">Developing continual learning methods for VLA policies to acquire new manipulation tasks without forgetting prior skills, using X-VLA and OpenVLA-OFT, and exploring RL post-training to transfer knowledge across tasks.</p>
           </div>
         </article>
 
@@ -947,6 +1078,19 @@
     </footer>
   </main>
 
+  <dialog id="l2g-demo-dialog" class="pub-video-dialog" aria-label="L2G-Det robot demo">
+    <div class="pub-video-actions">
+      <a class="action-btn" href="https://www.youtube.com/watch?v=b9lV50FqkfA" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+      <form method="dialog">
+        <button class="action-btn" type="submit" autofocus>Close</button>
+      </form>
+    </div>
+    <iframe class="pub-video" title="L2G-Det real-world robot demonstration"
+      data-src="https://www.youtube.com/embed/b9lV50FqkfA?autoplay=1&amp;playsinline=1&amp;loop=1&amp;playlist=b9lV50FqkfA"
+      allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen></iframe>
+  </dialog>
+
   <script>
     const navLinks = document.querySelectorAll('.nav-link');
     const sections = document.querySelectorAll('main section[id]');
@@ -965,6 +1109,113 @@
     });
 
     sections.forEach((section) => observer.observe(section));
+
+    const demoCover = document.getElementById('l2g-demo-cover');
+    const demoDialog = document.getElementById('l2g-demo-dialog');
+    const demoVideo = demoDialog.querySelector('iframe');
+
+    const isHosted = /^https?:$/.test(window.location.protocol);
+    let previewVisible = false;
+    let previewPlayer;
+    let shouldPlayPreview = true;
+    const previewFrame = document.getElementById('l2g-demo-inline-player');
+    const expandPreview = document.getElementById('l2g-demo-expand');
+
+    expandPreview.addEventListener('click', async () => {
+      if (typeof previewFrame.requestFullscreen === 'function') {
+        try {
+          await previewFrame.requestFullscreen();
+          return;
+        } catch {
+          // Open the larger dialog if the browser declines fullscreen.
+        }
+      }
+      demoCover.click();
+    });
+
+    function updatePreviewPlayback() {
+      if (!previewPlayer || document.fullscreenElement === previewFrame) return;
+
+      if (previewVisible && !demoDialog.open) {
+        if (!shouldPlayPreview) return;
+
+        shouldPlayPreview = false;
+        demoCover.hidden = true;
+        previewFrame.hidden = false;
+        expandPreview.hidden = false;
+        previewPlayer.mute();
+        previewPlayer.playVideo();
+        return;
+      }
+
+      const state = previewPlayer.getPlayerState();
+      if (state === YT.PlayerState.PLAYING || state === YT.PlayerState.BUFFERING) {
+        shouldPlayPreview = true;
+        previewPlayer.pauseVideo();
+      }
+    }
+
+    if (isHosted && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const playerApi = document.createElement('script');
+      playerApi.src = 'https://www.youtube.com/iframe_api';
+      playerApi.async = true;
+
+      const previewObserver = new IntersectionObserver(([entry]) => {
+        previewVisible = entry.intersectionRatio >= 0.6;
+        if (previewVisible && !playerApi.isConnected) document.head.append(playerApi);
+        updatePreviewPlayback();
+      }, { threshold: 0.6 });
+
+      window.onYouTubeIframeAPIReady = () => {
+        const previewUrl = new URL(demoVideo.dataset.src);
+        previewUrl.searchParams.delete('autoplay');
+        previewUrl.searchParams.set('enablejsapi', '1');
+        previewUrl.searchParams.set('origin', window.location.origin);
+        previewFrame.src = previewUrl.href;
+
+        const restoreCover = ({ target }) => {
+          previewPlayer = undefined;
+          previewObserver.disconnect();
+          target.destroy();
+          expandPreview.hidden = true;
+          demoCover.hidden = false;
+        };
+
+        new YT.Player(previewFrame, {
+          events: {
+            onReady: ({ target }) => {
+              previewPlayer = target;
+              updatePreviewPlayback();
+            },
+            onStateChange: ({ data }) => {
+              if (data === YT.PlayerState.PLAYING) updatePreviewPlayback();
+            },
+            onAutoplayBlocked: restoreCover,
+            onError: restoreCover
+          }
+        });
+      };
+
+      previewObserver.observe(document.getElementById('l2g-demo-preview'));
+      document.addEventListener('fullscreenchange', updatePreviewPlayback);
+    }
+
+    if (isHosted && typeof demoDialog.showModal === 'function') {
+      demoCover.setAttribute('aria-haspopup', 'dialog');
+      demoCover.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+        event.preventDefault();
+        demoDialog.showModal();
+        updatePreviewPlayback();
+        demoVideo.src = demoVideo.dataset.src;
+      });
+
+      demoDialog.addEventListener('close', () => {
+        demoVideo.removeAttribute('src');
+        updatePreviewPlayback();
+      });
+    }
   </script>
 </body>
 </html>
